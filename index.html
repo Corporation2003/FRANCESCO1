@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Francesco Dominoni — Portfolio</title>
+  <meta name="description" content="Francesco Dominoni — Journalist • Videographer • Customer Success & Digital Transformation Specialist. I help organisations communicate clearly, adopt digital platforms effectively, and create real value." />
+
+  <style>
+    :root{
+      --bg:#0b0b0d;
+      --panel:rgba(255,255,255,.06);
+      --panel2:rgba(255,255,255,.10);
+      --text:#f5f5f7;
+      --muted:rgba(245,245,247,.72);
+      --line:rgba(255,255,255,.12);
+      --shadow:0 20px 60px rgba(0,0,0,.55);
+      --radius:18px;
+      --radius2:26px;
+      --max:1120px;
+      --accent:#ffffff;
+      --good:#2ecc71;
+      --bad:#ff5c5c;
+      --focus:rgba(255,255,255,.18);
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--font);
+      background:
+        radial-gradient(1200px 900px at 20% 10%, rgba(255,255,255,.07), transparent 55%),
+        radial-gradient(1000px 700px at 90% 20%, rgba(255,255,255,.05), transparent 55%),
+        radial-gradient(900px 600px at 50% 95%, rgba(255,255,255,.04), transparent 50%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.45;
+      overflow-x:hidden;
+    }
+
+    a{color:var(--text); text-decoration:none}
+    a:hover{opacity:.9}
+
+    /* Top nav */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(to bottom, rgba(11,11,13,.78), rgba(11,11,13,.45));
+      border-bottom:1px solid var(--line);
+    }
+    .nav-inner{
+      max-width:var(--max);
+      margin:0 auto;
+      padding:14px 18px;
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      min-width: 240px;
+    }
+    .mark{
+      width:34px; height:34px;
+      border-radius:12px;
+      background: linear-gradient(135deg, rgba(255,255,255,.20), rgba(255,255,255,.04));
+      border:1px solid var(--line);
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      position:relative;
+      overflow:hidden;
+    }
+    .mark:before{
+      content:"";
+      position:absolute; inset:-40%;
+      background: radial-gradient(circle, rgba(255,255,255,.35), transparent 60%);
+      transform: rotate(25deg);
+    }
+    .brand-title{
+      display:flex; flex-direction:column; line-height:1.1;
+    }
+    .brand-title strong{font-weight:700; letter-spacing:.2px}
+    .brand-title span{font-size:12px; color:var(--muted)}
+    .nav-links{
+      display:flex; flex-wrap:wrap;
+      gap:10px;
+      justify-content:center;
+      flex:1;
+    }
+    .nav-links a{
+      font-size:13px;
+      padding:9px 10px;
+      border-radius:12px;
+      color:var(--muted);
+      border:1px solid transparent;
+    }
+    .nav-links a:hover{
+      color:var(--text);
+      border-color:var(--line);
+      background:rgba(255,255,255,.04);
+    }
+
+    .nav-actions{
+      display:flex; align-items:center; gap:10px;
+      min-width: 240px;
+      justify-content:flex-end;
+    }
+
+    .btn{
+      appearance:none;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      padding:10px 14px;
+      border-radius:14px;
+      font-weight:600;
+      font-size:13px;
+      cursor:pointer;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      display:inline-flex; align-items:center; gap:10px;
+      box-shadow: 0 10px 24px rgba(0,0,0,.25);
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.18)}
+    .btn:active{transform: translateY(0px)}
+    .btn.primary{
+      background: rgba(255,255,255,.14);
+      border-color: rgba(255,255,255,.25);
+    }
+    .btn.primary:hover{background: rgba(255,255,255,.18)}
+    .btn .dot{
+      width:8px; height:8px; border-radius:99px;
+      background: rgba(255,255,255,.85);
+      opacity:.9;
+      box-shadow:0 0 0 4px rgba(255,255,255,.10);
+    }
+
+    /* Layout */
+    .wrap{max-width:var(--max); margin:0 auto; padding:26px 18px 70px}
+    section{padding:44px 0}
+    .section-head{
+      display:flex; flex-direction:column; gap:8px;
+      margin-bottom:20px;
+    }
+    .kicker{
+      font-size:12px;
+      color:var(--muted);
+      letter-spacing:.12em;
+      text-transform:uppercase;
+    }
+    h1,h2,h3{margin:0}
+    h2{font-size:28px; letter-spacing:-.02em}
+    p{margin:0; color:var(--muted)}
+    .grid{
+      display:grid;
+      gap:16px;
+    }
+
+    /* Hero */
+    .hero{
+      padding-top:26px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    @media (max-width: 920px){
+      .hero-grid{grid-template-columns: 1fr; }
+      .brand{min-width:auto}
+      .nav-actions{min-width:auto}
+    }
+
+    .card{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .card.pad{padding:22px}
+
+    .headline{
+      font-size:44px;
+      letter-spacing:-.04em;
+      line-height:1.05;
+      margin-top:6px;
+    }
+    @media (max-width: 520px){
+      .headline{font-size:36px}
+    }
+    .subhead{
+      margin-top:12px;
+      font-size:16px;
+      color:var(--muted);
+      max-width: 60ch;
+    }
+    .hero-actions{
+      display:flex; flex-wrap:wrap; gap:10px;
+      margin-top:18px;
+    }
+
+    /* Photo card */
+    .photo{
+      min-height: 420px;
+    }
+    .photo .img{
+      position:absolute; inset:0;
+      background:
+        linear-gradient(120deg, rgba(0,0,0,.68), rgba(0,0,0,.25) 55%, rgba(0,0,0,.62)),
+        url("https://slategrey-stinkbug-965261.hostingersite.com/francesco_dominoni/immagini/francesco_dominoni_4.PNG");
+      background-size:cover;
+      background-position:center 20%;
+      transform: scale(1.02);
+      filter: contrast(1.05) saturate(1.02);
+    }
+    .photo:after{
+      content:"";
+      position:absolute; inset:0;
+      background: radial-gradient(700px 420px at 20% 20%, rgba(255,255,255,.10), transparent 55%);
+      pointer-events:none;
+    }
+    .photo-content{
+      position:relative;
+      height:100%;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-end;
+      padding:22px;
+      gap:10px;
+    }
+    .name-overlay{
+      font-size:34px;
+      font-weight:800;
+      letter-spacing:-.02em;
+      text-shadow: 0 18px 50px rgba(0,0,0,.7);
+    }
+    .role-overlay{
+      font-size:14px;
+      color:rgba(245,245,247,.85);
+      text-shadow: 0 18px 50px rgba(0,0,0,.75);
+      max-width: 52ch;
+    }
+    .pill-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px}
+    .pill{
+      font-size:12px;
+      color:rgba(245,245,247,.78);
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.25);
+      padding:7px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    /* Credibility bar */
+    .bar{
+      display:grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap:10px;
+    }
+    @media (max-width: 980px){
+      .bar{grid-template-columns: repeat(3, 1fr);}
+    }
+    @media (max-width: 520px){
+      .bar{grid-template-columns: repeat(2, 1fr);}
+    }
+    .stat{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      border-radius: 18px;
+      padding:14px;
+      display:flex; flex-direction:column; gap:6px;
+      min-height:72px;
+    }
+    .stat b{font-size:14px; color:var(--text)}
+    .stat span{font-size:12px; color:var(--muted)}
+
+    /* Services */
+    .services{grid-template-columns: repeat(3, 1fr)}
+    @media (max-width: 980px){ .services{grid-template-columns: repeat(2, 1fr)} }
+    @media (max-width: 620px){ .services{grid-template-columns: 1fr} }
+
+    .service{
+      padding:18px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      border-radius: 20px;
+      min-height: 180px;
+    }
+    .service h3{
+      font-size:16px;
+      letter-spacing:-.01em;
+      margin-bottom:8px;
+    }
+    .service .outcome{
+      margin-top:14px;
+      padding-top:12px;
+      border-top:1px dashed rgba(255,255,255,.14);
+      font-size:13px;
+      color:rgba(245,245,247,.82);
+    }
+
+    /* Featured work */
+    .work{grid-template-columns: repeat(3, 1fr)}
+    @media (max-width: 980px){ .work{grid-template-columns: repeat(2, 1fr)} }
+    @media (max-width: 620px){ .work{grid-template-columns: 1fr} }
+
+    .work-item{
+      padding:18px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      border-radius: 20px;
+    }
+    .work-item h3{font-size:16px; margin-bottom:6px}
+    .work-item .impact{
+      margin-top:12px;
+      border-left:2px solid rgba(255,255,255,.22);
+      padding-left:10px;
+      font-size:13px;
+      color:rgba(245,245,247,.82);
+    }
+
+    /* Process */
+    .process{grid-template-columns: repeat(4, 1fr)}
+    @media (max-width: 980px){ .process{grid-template-columns: repeat(2, 1fr)} }
+    @media (max-width: 620px){ .process{grid-template-columns: 1fr} }
+
+    .step{
+      padding:16px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      border-radius: 20px;
+    }
+    .step .num{
+      font-weight:800;
+      font-size:12px;
+      letter-spacing:.14em;
+      color:rgba(245,245,247,.75);
+      text-transform:uppercase;
+    }
+    .step h3{font-size:15px; margin:8px 0 6px}
+    .step p{font-size:13px}
+
+    /* CTA */
+    .cta{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:16px;
+      align-items:stretch;
+    }
+    @media (max-width: 920px){ .cta{grid-template-columns:1fr} }
+
+    /* Contact */
+    .contact-grid{
+      display:grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap:16px;
+      align-items:start;
+    }
+    @media (max-width: 920px){ .contact-grid{grid-template-columns:1fr} }
+
+    .contact-card{padding:18px}
+    .contact-list{
+      display:flex; flex-direction:column; gap:12px;
+      margin-top:10px;
+    }
+    .contact-item{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      border-radius: 16px;
+      padding:12px 12px;
+      display:flex; justify-content:space-between; gap:12px;
+      align-items:center;
+    }
+    .contact-item .label{
+      font-size:12px;
+      color:var(--muted);
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+    .contact-item .value{
+      font-size:14px;
+      color:rgba(245,245,247,.88);
+      overflow-wrap:anywhere;
+      text-align:right;
+    }
+    .copy{
+      font-size:12px;
+      padding:8px 10px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      cursor:pointer;
+    }
+    .copy:hover{background: rgba(255,255,255,.08)}
+
+    /* Form */
+    form{display:flex; flex-direction:column; gap:12px}
+    label{font-size:13px; color:rgba(245,245,247,.86)}
+    input, textarea{
+      width:100%;
+      margin-top:6px;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.25);
+      color:var(--text);
+      outline:none;
+      transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+    textarea{min-height:140px; resize:vertical}
+    input:focus, textarea:focus{
+      border-color: rgba(255,255,255,.28);
+      box-shadow: 0 0 0 4px rgba(255,255,255,.08);
+      background: rgba(0,0,0,.30);
+    }
+    .form-row{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    @media (max-width: 620px){ .form-row{grid-template-columns:1fr} }
+
+    .form-meta{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px;
+      margin-top:2px;
+    }
+    .hint{font-size:12px; color:var(--muted)}
+    .status{
+      font-size:12px;
+      padding:7px 10px;
+      border-radius: 999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      color: rgba(245,245,247,.85);
+      display:none;
+    }
+    .status.ok{display:inline-flex; border-color: rgba(46,204,113,.35); background: rgba(46,204,113,.12); color: rgba(228,255,240,.92)}
+    .status.err{display:inline-flex; border-color: rgba(255,92,92,.35); background: rgba(255,92,92,.10); color: rgba(255,235,235,.92)}
+
+    /* Footer */
+    footer{
+      border-top:1px solid var(--line);
+      margin-top:24px;
+      padding:22px 0 0;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .footer-inner{
+      display:flex;
+      justify-content:space-between;
+      gap:14px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    /* Smooth anchor offset for sticky nav */
+    .anchor{scroll-margin-top: 84px;}
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <header class="nav" role="banner">
+    <div class="nav-inner">
+      <a class="brand" href="#home" aria-label="Go to top">
+        <span class="mark" aria-hidden="true"></span>
+        <span class="brand-title">
+          <strong>Francesco Dominoni</strong>
+          <span>Journalist • Videographer • Customer Success</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#work">Featured Work</a>
+        <a href="#about">About</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn" href="#work"><span class="dot"></span>View Portfolio</a>
+        <a class="btn primary" href="#contact"><span class="dot"></span>Book a Meeting</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="home">
+    <!-- HERO -->
+    <section class="hero anchor" aria-label="Hero">
+      <div class="hero-grid">
+        <div class="card pad">
+          <div class="kicker">Immediate positioning</div>
+          <h1 class="headline">Clarity, credibility, and results — through media, strategy, and technology.</h1>
+          <p class="subhead">
+            <strong style="color:var(--text); font-weight:700;">Francesco Dominoni</strong> — Journalist • Videographer • Customer Success & Digital Transformation Specialist.
+            I help organisations, institutions, and professionals communicate clearly, adopt digital platforms effectively, and create real value through media, strategy, and technology.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn primary" href="#contact"><span class="dot"></span>Book a Meeting</a>
+            <a class="btn" href="#work"><span class="dot"></span>View Portfolio</a>
+          </div>
+
+          <div style="margin-top:18px; border-top:1px solid var(--line); padding-top:16px;">
+            <p style="font-size:13px; color:var(--muted);">
+              Dublin, Ireland • Available for international projects
+            </p>
+          </div>
+        </div>
+
+        <div class="card photo" aria-label="Francesco photo">
+          <div class="img" role="img" aria-label="Portrait of Francesco Dominoni"></div>
+          <div class="photo-content">
+            <!-- REQUIRED TEXT OVER PHOTO (via CSS/overlay) -->
+            <div class="name-overlay">Francesco Dominoni</div>
+            <div class="role-overlay">Journalist • Videographer • Customer Success & Digital Transformation Specialist</div>
+            <div class="pill-row" aria-label="Highlights">
+              <span class="pill">Interviews & Editorial</span>
+              <span class="pill">Video Production</span>
+              <span class="pill">Salesforce & Adoption</span>
+              <span class="pill">AI Workflows</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CREDIBILITY BAR -->
+    <section class="anchor" aria-label="Credibility" id="credibility">
+      <div class="section-head">
+        <div class="kicker">Trust at a glance</div>
+        <h2>Credibility</h2>
+        <p>Authority without explanation — concise facts that signal experience and capability.</p>
+      </div>
+
+      <div class="bar">
+        <div class="stat"><b>20+ years</b><span>Professional experience</span></div>
+        <div class="stat"><b>2,000+ articles</b><span>Published work</span></div>
+        <div class="stat"><b>Salesforce ADM 201</b><span>Certified Administrator</span></div>
+        <div class="stat"><b>Google AI Essentials</b><span>Certified</span></div>
+        <div class="stat"><b>Italian Journalists’ Union</b><span>Member</span></div>
+        <div class="stat"><b>Ireland & Italy</b><span>International delivery</span></div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="anchor" id="services">
+      <div class="section-head">
+        <div class="kicker">How I can help</div>
+        <h2>Services & Expertise</h2>
+        <p>Clear outcomes, grounded execution, and professional delivery.</p>
+      </div>
+
+      <div class="grid services">
+        <article class="service">
+          <h3>Journalism & Professional Interviews</h3>
+          <p>In-depth interviews, editorial content, and institutional storytelling for media, organisations, and public figures.</p>
+          <div class="outcome"><b>Outcome:</b> Credible narratives that build authority and trust.</div>
+        </article>
+
+        <article class="service">
+          <h3>Video Production & Visual Storytelling</h3>
+          <p>Professional video content for interviews, documentaries, training, events, and digital platforms.</p>
+          <div class="outcome"><b>Outcome:</b> Clear, engaging visual communication with long-term value.</div>
+        </article>
+
+        <article class="service">
+          <h3>Customer Success & CRM Enablement</h3>
+          <p>Customer Success management, Salesforce optimisation, user adoption, and stakeholder alignment.</p>
+          <div class="outcome"><b>Outcome:</b> Higher adoption, reduced friction, increased customer value.</div>
+        </article>
+
+        <article class="service">
+          <h3>Digital Strategy & AI-Driven Content</h3>
+          <p>AI-powered workflows, prompt engineering, content optimisation, and automation strategies.</p>
+          <div class="outcome"><b>Outcome:</b> Faster execution, consistency, smarter decisions.</div>
+        </article>
+
+        <article class="service">
+          <h3>Project & Event Management</h3>
+          <p>End-to-end management of digital, media, and institutional projects across sectors.</p>
+          <div class="outcome"><b>Outcome:</b> On-time delivery, aligned stakeholders, measurable results.</div>
+        </article>
+
+        <article class="service">
+          <h3>Web & Landing Page Development</h3>
+          <p>Strategic structure, content architecture, and conversion-focused landing pages.</p>
+          <div class="outcome"><b>Outcome:</b> Websites that communicate clearly and convert effectively.</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FEATURED WORK -->
+    <section class="anchor" id="work">
+      <div class="section-head">
+        <div class="kicker">Proof over promises</div>
+        <h2>Featured Work</h2>
+        <p>Examples of outcomes and impact across media, technology, and digital delivery.</p>
+      </div>
+
+      <div class="grid work">
+        <article class="work-item">
+          <h3>Institutional Interviews & Cultural Projects</h3>
+          <p>Video interviews and editorial coverage for cultural institutions and international organisations.</p>
+          <div class="impact"><b>Impact:</b> Increased visibility and long-term digital assets.</div>
+        </article>
+
+        <article class="work-item">
+          <h3>Customer Success & Salesforce Transformation</h3>
+          <p>Enterprise CRM work across finance, technology, and professional services.</p>
+          <div class="impact"><b>Impact:</b> Improved adoption, reduced escalations, operational efficiency.</div>
+        </article>
+
+        <article class="work-item">
+          <h3>AI & Digital Content Projects</h3>
+          <p>AI-enabled content creation and workflow automation initiatives for scalable production.</p>
+          <div class="impact"><b>Impact:</b> Faster production cycles and consistent execution.</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="anchor" id="about">
+      <div class="section-head">
+        <div class="kicker">Human + professional</div>
+        <h2>About Me</h2>
+      </div>
+
+      <div class="card pad">
+        <p style="font-size:15px; color:rgba(245,245,247,.86); max-width: 85ch;">
+          I am a journalist, videographer, and digital professional with over two decades of experience working across media, technology, customer success, and project management.
+          My background combines editorial rigor, enterprise digital transformation, and hands-on execution, developed through work in Ireland and Italy with international organisations, financial institutions, technology companies, and cultural bodies.
+          I believe in clarity over noise, substance over hype, and solutions that actually work.
+          Whether I’m producing a documentary, optimising a CRM platform, or designing a digital strategy, my focus is always on impact, credibility, and long-term value.
+        </p>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="anchor" id="process">
+      <div class="section-head">
+        <div class="kicker">How I work</div>
+        <h2>Process</h2>
+        <p>Simple, reassuring, and designed to reduce friction.</p>
+      </div>
+
+      <div class="grid process">
+        <div class="step">
+          <div class="num">Step 1</div>
+          <h3>Discovery & Objectives</h3>
+          <p>Understanding goals, audience, constraints, and success metrics.</p>
+        </div>
+        <div class="step">
+          <div class="num">Step 2</div>
+          <h3>Strategy & Planning</h3>
+          <p>Clear structure, tools, timelines, and responsibilities.</p>
+        </div>
+        <div class="step">
+          <div class="num">Step 3</div>
+          <h3>Execution & Production</h3>
+          <p>Content creation, platform delivery, or project implementation.</p>
+        </div>
+        <div class="step">
+          <div class="num">Step 4</div>
+          <h3>Delivery & Follow-Up</h3>
+          <p>Review, optimisation, and measurable outcomes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="anchor" aria-label="Call to action" id="cta">
+      <div class="cta">
+        <div class="card pad">
+          <div class="kicker">Let’s work together</div>
+          <h2 style="margin-top:6px;">If you’re looking for clarity, structure, and results — let’s talk.</h2>
+          <p style="margin-top:10px; max-width: 70ch;">
+            Book a call to discuss your goals and the fastest path to measurable impact.
+          </p>
+
+          <div class="hero-actions" style="margin-top:16px;">
+            <a class="btn primary" href="#contact"><span class="dot"></span>Book a Call</a>
+            <a class="btn" href="#contact"><span class="dot"></span>Request Collaboration</a>
+          </div>
+        </div>
+
+        <div class="card pad">
+          <div class="kicker">Quick note</div>
+          <h3 style="margin-top:6px; font-size:18px;">Fast response, clean process.</h3>
+          <p style="margin-top:10px;">
+            Use the form below to send your request. Your message will be delivered via Formspree.
+          </p>
+          <div class="pill-row" style="margin-top:14px;">
+            <span class="pill">Professional</span>
+            <span class="pill">Confidential</span>
+            <span class="pill">Action-oriented</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="anchor" id="contact">
+      <div class="section-head">
+        <div class="kicker">Contact</div>
+        <h2>Get in touch</h2>
+        <p>Choose the fastest option — email, WhatsApp, or the contact form.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="card contact-card">
+          <h3 style="font-size:18px; margin-bottom:6px;">Direct contacts</h3>
+          <p>Tap to copy.</p>
+
+          <div class="contact-list" aria-label="Contact details">
+            <div class="contact-item">
+              <div>
+                <div class="label">Email</div>
+                <div class="value" id="emailValue">francescodominus@gmail.com</div>
+              </div>
+              <button class="copy" type="button" data-copy="francescodominus@gmail.com">Copy</button>
+            </div>
+
+            <div class="contact-item">
+              <div>
+                <div class="label">Phone / WhatsApp</div>
+                <div class="value" id="phoneValue">+353 85 122 5730</div>
+              </div>
+              <button class="copy" type="button" data-copy="+353851225730">Copy</button>
+            </div>
+          </div>
+
+          <p style="margin-top:14px; font-size:12px; color:var(--muted);">
+            Tip: If your form “doesn’t work”, it’s usually missing <b>name</b> attributes, the <b>POST</b> method, or the correct <b>action</b> URL.
+            This page includes all three.
+          </p>
+        </div>
+
+        <div class="card contact-card">
+          <h3 style="font-size:18px; margin-bottom:6px;">Contact form</h3>
+          <p>Fields: Name, Email (mandatory), Description.</p>
+
+          <!-- ✅ WORKING FORMSPREE FORM -->
+          <form
+            id="contactForm"
+            action="https://formspree.io/f/mwpgbwnd"
+            method="POST"
+          >
+            <div class="form-row">
+              <label>
+                Name
+                <input type="text" name="name" placeholder="Your name" autocomplete="name" />
+              </label>
+
+              <label>
+                Email <span style="opacity:.85;">(mandatory)</span>
+                <input type="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+              </label>
+            </div>
+
+            <label>
+              Description
+              <textarea name="message" placeholder="Tell me what you need, goals, timelines, and any relevant links."></textarea>
+            </label>
+
+            <!-- optional: subject line in Formspree inbox -->
+            <input type="hidden" name="_subject" value="New message from FrancescoDominoni landing page" />
+
+            <div class="form-meta">
+              <span class="hint">By sending, you agree to be contacted back about your request.</span>
+              <span class="status" id="formStatus" aria-live="polite"></span>
+            </div>
+
+            <button class="btn primary" type="submit">
+              <span class="dot"></span>Send Message
+            </button>
+          </form>
+
+          <p class="hint" style="margin-top:10px;">
+            If you’re testing locally, use a real domain or open the HTML via a local server (some browsers restrict form submits from file://).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <div>© <span id="year"></span> Francesco Dominoni • Dublin, Ireland</div>
+        <div>Available for international projects</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Smooth scroll for internal anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href');
+        if (!id || id === '#') return;
+        const el = document.querySelector(id);
+        if (!el) return;
+        e.preventDefault();
+        el.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+
+    // Copy buttons
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const txt = btn.getAttribute('data-copy') || '';
+        try{
+          await navigator.clipboard.writeText(txt);
+          const original = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(()=> btn.textContent = original, 900);
+        }catch(e){
+          // fallback
+          const ta = document.createElement('textarea');
+          ta.value = txt;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          const original = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(()=> btn.textContent = original, 900);
+        }
+      });
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Optional: nicer UX without breaking Formspree
+    // This uses normal submit if fetch fails.
+    const form = document.getElementById('contactForm');
+    const statusEl = document.getElementById('formStatus');
+
+    form.addEventListener('submit', async (e) => {
+      // Use fetch for inline success message (Formspree still receives it).
+      // If fetch fails, fall back to default submit.
+      e.preventDefault();
+      statusEl.className = 'status';
+      statusEl.textContent = 'Sending…';
+      statusEl.style.display = 'inline-flex';
+
+      try{
+        const data = new FormData(form);
+        const res = await fetch(form.action, {
+          method: form.method,
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (res.ok){
+          statusEl.className = 'status ok';
+          statusEl.textContent = 'Sent successfully. Thank you!';
+          form.reset();
+        } else {
+          const payload = await res.json().catch(()=>null);
+          statusEl.className = 'status err';
+          statusEl.textContent = (payload && payload.errors && payload.errors[0] && payload.errors[0].message)
+            ? payload.errors[0].message
+            : 'Something went wrong. Please try again.';
+        }
+      } catch(err){
+        // fallback: standard form submit
+        statusEl.className = 'status err';
+        statusEl.textContent = 'Network issue. Opening standard submit…';
+        setTimeout(() => form.submit(), 400);
+      }
+    });
+  </script>
+</body>
+</html>
